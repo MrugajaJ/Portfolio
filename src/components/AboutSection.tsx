@@ -1,0 +1,259 @@
+"use client";
+import Reveal from "./Reveal";
+
+export default function AboutSection() {
+  return (
+    <section
+      id="about"
+      style={{
+        padding: "120px clamp(24px, 8vw, 120px)",
+        position: "relative",
+      }}
+    >
+      <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+        <Reveal>
+          <span className="section-label">Background</span>
+          <h2 className="section-title">
+            About{" "}
+            <span className="gradient-text">Me</span>
+          </h2>
+          <div className="divider" />
+        </Reveal>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "48px",
+            alignItems: "start",
+          }}
+          className="about-grid"
+        >
+          {/* Left: Text */}
+          <Reveal delay={100} direction="left">
+            <div>
+              <div
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.72rem",
+                  color: "var(--cyan)",
+                  letterSpacing: "0.15em",
+                  textTransform: "uppercase",
+                  marginBottom: "24px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <span style={{ width: "20px", height: "1px", background: "var(--cyan)", display: "inline-block" }} />
+                Who I Am
+              </div>
+
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.9, marginBottom: "20px", fontSize: "1rem" }}>
+                I&apos;m <span style={{ color: "var(--cyan)", fontWeight: 600 }}>Mrugaja Joshi</span>, a
+                3rd-year Electronics & Computer Engineering student at{" "}
+                <span style={{ color: "var(--purple)", fontWeight: 600 }}>PICT Pune</span> with a CGPA of 9.73.
+                I live at the intersection of intelligent systems and distributed infrastructure.
+              </p>
+
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.9, marginBottom: "20px", fontSize: "1rem" }}>
+                My journey started with grinding LeetCode in Java (600+ problems), but quickly evolved
+                into building real systems — from constraint-optimization engines to RAG pipelines to
+                zero-shot cyber-attack detectors.
+              </p>
+
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.9, fontSize: "1rem" }}>
+                When I&apos;m not writing code, I&apos;m competing in hackathons, contributing to research
+                labs, or thinking about the next impossible system to build.
+              </p>
+
+              {/* Terminal decoration */}
+              <div
+                style={{
+                  marginTop: "32px",
+                  padding: "16px 20px",
+                  background: "rgba(0,0,0,0.4)",
+                  border: "1px solid rgba(0,245,255,0.15)",
+                  borderRadius: "12px",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.82rem",
+                }}
+              >
+                <div style={{ color: "var(--text-muted)", marginBottom: "8px" }}>// Fun facts</div>
+                <div style={{ color: "var(--green)", marginBottom: "4px" }}>
+                  &gt; <span style={{ color: "var(--cyan)" }}>location</span>: Pune, Maharashtra, India
+                </div>
+                <div style={{ color: "var(--green)", marginBottom: "4px" }}>
+                  &gt; <span style={{ color: "var(--cyan)" }}>degree</span>: BE ECE @ PICT (Expected 2027)
+                </div>
+                <div style={{ color: "var(--green)", marginBottom: "4px" }}>
+                  &gt; <span style={{ color: "var(--cyan)" }}>cgpa</span>: 9.73 / 10.0
+                </div>
+                <div style={{ color: "var(--green)" }}>
+                  &gt; <span style={{ color: "var(--cyan)" }}>status</span>:{" "}
+                  <span style={{ color: "var(--green)" }}>actively building 🚀</span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right: Photo placeholder + Education card */}
+          <Reveal delay={200} direction="right">
+            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+              {/* Photo placeholder */}
+              <div
+                style={{
+                  width: "100%",
+                  aspectRatio: "3/4",
+                  maxHeight: "340px",
+                  background: "linear-gradient(135deg, rgba(0,245,255,0.06) 0%, rgba(180,77,255,0.06) 100%)",
+                  border: "1px solid rgba(0,245,255,0.2)",
+                  borderRadius: "20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "12px",
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+              >
+                {/* Decorative rings */}
+                {[80, 120, 160].map((size, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      position: "absolute",
+                      width: `${size}px`,
+                      height: `${size}px`,
+                      border: "1px solid rgba(0,245,255,0.1)",
+                      borderRadius: "50%",
+                      top: "50%",
+                      left: "50%",
+                      transform: "translate(-50%, -50%)",
+                      animation: `spin-slow ${8 + i * 4}s linear infinite ${i % 2 === 0 ? "" : "reverse"}`,
+                      zIndex: 2,
+                    }}
+                  />
+                ))}
+                
+                {/* Real Photo */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img 
+                  src="/profile.jpg"
+                  alt="Mrugaja Joshi" 
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    position: "relative",
+                    zIndex: 1,
+                  }}
+                  onError={(e) => {
+                    // Fallback if image isn't saved yet
+                    (e.target as HTMLElement).style.display = "none";
+                  }}
+                />
+              </div>
+
+              {/* Education card */}
+              <div
+                className="glass-card"
+                style={{
+                  padding: "24px 28px",
+                  transition: "all 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,245,255,0.5)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,245,255,0.25)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.68rem",
+                    color: "var(--text-muted)",
+                    letterSpacing: "0.15em",
+                    textTransform: "uppercase",
+                    marginBottom: "12px",
+                  }}
+                >
+                  🎓 Education
+                </div>
+                <div
+                  style={{
+                    fontWeight: 700,
+                    fontSize: "1rem",
+                    color: "var(--text-primary)",
+                    marginBottom: "4px",
+                  }}
+                >
+                  Pune Institute of Computer Technology
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.82rem",
+                    color: "var(--cyan)",
+                    marginBottom: "12px",
+                  }}
+                >
+                  BE — Electronics & Computer Engineering
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    paddingTop: "12px",
+                    borderTop: "1px solid rgba(255,255,255,0.06)",
+                  }}
+                >
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+                    Class of 2027
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.9rem",
+                      fontWeight: 700,
+                      color: "var(--purple)",
+                    }}
+                  >
+                    GPA: 9.73 / 10
+                  </div>
+                </div>
+                <div
+                  style={{
+                    marginTop: "12px",
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "6px",
+                  }}
+                >
+                  {["Machine Learning", "DSA", "OS", "DBMS", "Blockchain", "Computer Org"].map((c) => (
+                    <span key={c} className="tag" style={{ fontSize: "0.62rem", padding: "3px 9px" }}>
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .about-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
