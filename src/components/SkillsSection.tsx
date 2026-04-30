@@ -1,6 +1,8 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Reveal from "./Reveal";
+
+type Skill = { name: string; level: number; note?: string };
 
 const SKILL_CATEGORIES = [
   {
@@ -15,11 +17,11 @@ const SKILL_CATEGORIES = [
       { name: "JavaScript", level: 80 },
       { name: "SQL", level: 78 },
       { name: "C", level: 70 },
-    ],
+    ] as Skill[],
   },
   {
     label: "AI / ML",
-    icon: "🤖",
+    icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a4 4 0 0 1 4 4c0 .75-.21 1.45-.58 2.04L17 9.5l2.5-1 1 2.5-2.5 1v1l2.5 1-1 2.5L17 14.5l-1.58 1.46c.37.59.58 1.29.58 2.04a4 4 0 0 1-8 0c0-.75.21-1.45.58-2.04L7 14.5l-2.5 1-1-2.5 2.5-1v-1l-2.5-1 1-2.5L7 9.5l1.58-1.46A4 4 0 0 1 8 6a4 4 0 0 1 4-4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>,
     color: "var(--purple)",
     accent: "rgba(180,77,255,0.1)",
     skills: [
@@ -29,11 +31,11 @@ const SKILL_CATEGORIES = [
       { name: "MediaPipe", level: 82 },
       { name: "HuggingFace", level: 80 },
       { name: "Scikit-learn", level: 85 },
-    ],
+    ] as Skill[],
   },
   {
     label: "Backend & Cloud",
-    icon: "☁️",
+    icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 20Q4.22 20 2.61 18.43 1 16.85 1 14.58q0-1.95 1.17-3.48 1.17-1.53 3.08-1.95.51-2.29 2.31-3.72Q9.36 4 11.5 4q2.53 0 4.26 1.74Q17.5 7.47 17.5 10q1.91.22 3.2 1.58Q22 12.96 22 14.9q0 2.04-1.43 3.57Q19.14 20 17.1 20z"/></svg>,
     color: "var(--pink)",
     accent: "rgba(255,45,120,0.1)",
     skills: [
@@ -43,11 +45,11 @@ const SKILL_CATEGORIES = [
       { name: "Kubernetes", level: 72 },
       { name: "ETL Pipelines", level: 75 },
       { name: "PostgreSQL", level: 82 },
-    ],
+    ] as Skill[],
   },
   {
     label: "Databases",
-    icon: "🗄️",
+    icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23C7.61 15.57 9.72 16 12 16s4.39-.43 6-1.23V17zm0-4c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23C7.61 11.57 9.72 12 12 12s4.39-.43 6-1.23V13z"/></svg>,
     color: "var(--green)",
     accent: "rgba(57,255,20,0.08)",
     skills: [
@@ -57,11 +59,11 @@ const SKILL_CATEGORIES = [
       { name: "PostgreSQL", level: 82 },
       { name: "Graph DB", level: 72 },
       { name: "Redis", level: 65 },
-    ],
+    ] as Skill[],
   },
   {
     label: "Tools",
-    icon: "🛠️",
+    icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>,
     color: "var(--orange)",
     accent: "rgba(255,107,43,0.1)",
     skills: [
@@ -71,18 +73,35 @@ const SKILL_CATEGORIES = [
       { name: "Google OR-Tools", level: 78 },
       { name: "Jira / Confluence", level: 75 },
       { name: "LangGraph", level: 77 },
-    ],
+    ] as Skill[],
   },
 ];
+
+
 
 function SkillBar({ name, level, color, note }: { name: string; level: number; color: string; note?: string }) {
   const [hovered, setHovered] = useState(false);
   const [width, setWidth] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Allow the DOM to paint then trigger reflow
-    const timer = setTimeout(() => setWidth(level), 300);
-    return () => clearTimeout(timer);
+    const el = barRef.current;
+    if (!el) return;
+    // Animate only once the bar track is visible in the viewport
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // Small rAF delay so the browser has painted the 0-width state first
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => setWidth(level));
+          });
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [level]);
 
   return (
@@ -117,7 +136,7 @@ function SkillBar({ name, level, color, note }: { name: string; level: number; c
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.65rem",
                 color: color,
-                background: `${color}15`,
+                background: `${color}22`,
                 padding: "1px 7px",
                 borderRadius: "100px",
                 marginLeft: "6px",
@@ -137,7 +156,9 @@ function SkillBar({ name, level, color, note }: { name: string; level: number; c
           {level}%
         </span>
       </div>
+      {/* Bar track */}
       <div
+        ref={barRef}
         style={{
           height: "4px",
           background: "rgba(255,255,255,0.06)",
@@ -149,10 +170,11 @@ function SkillBar({ name, level, color, note }: { name: string; level: number; c
           style={{
             height: "100%",
             width: `${width}%`,
-            background: `linear-gradient(90deg, ${color}, ${color}90)`,
+            background: color,
+            opacity: 0.85,
             borderRadius: "2px",
-            transition: "all 1s cubic-bezier(0.16, 1, 0.3, 1)",
-            boxShadow: hovered ? `0 0 10px ${color}80` : "none",
+            transition: "width 1s cubic-bezier(0.16, 1, 0.3, 1)",
+            boxShadow: hovered ? `0 0 10px ${color}` : "none",
           }}
         />
       </div>
@@ -161,9 +183,13 @@ function SkillBar({ name, level, color, note }: { name: string; level: number; c
 }
 
 
+const CERT_ICONS = {
+  chart: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3v18h18v-2H5V3H3zm4 14l4-4.5 4 4.5 4.5-6-1.5-1.5L15 14l-4-4.5L7 14l-3-3.5-1.5 1.5L7 17z"/></svg>,
+  grad: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>,
+};
 const CERTS = [
-  { title: "Data Analytics Using Tableau", issuer: "MetricMinds", date: "July 2024", icon: "📊" },
-  { title: "Supervised Machine Learning", issuer: "DeepLearning.AI", date: "October 2025", icon: "🎓" },
+  { title: "Data Analytics Using Tableau", issuer: "MetricMinds", date: "July 2024", icon: CERT_ICONS.chart },
+  { title: "Supervised Machine Learning", issuer: "DeepLearning.AI", date: "October 2025", icon: CERT_ICONS.grad },
 ];
 
 export default function SkillsSection() {
@@ -353,7 +379,7 @@ export default function SkillsSection() {
                     (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
                   }}
                 >
-                  <span style={{ fontSize: "1.5rem" }}>{cert.icon}</span>
+                  <span style={{ color: "var(--cyan)", display: "flex", alignItems: "center" }}>{cert.icon}</span>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: "0.9rem", color: "var(--text-primary)", marginBottom: "4px" }}>
                       {cert.title}

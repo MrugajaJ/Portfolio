@@ -167,7 +167,7 @@ export default function HeroSection() {
                 "AI/ML Researcher & Engineer",
                 "Software Development Intern @Terrasun",
                 "Deep Learning Pipeline Builder",
-                "600+ LeetCode Grinder 💀",
+                "600+ LeetCode Grinder — No Mercy",
                 "Hackathon Builder & Problem Solver",
                 "ECE @ PICT Pune (CGPA: 9.73)",
               ]}

@@ -91,7 +91,10 @@ export default function AboutSection() {
                 </div>
                 <div style={{ color: "var(--green)" }}>
                   &gt; <span style={{ color: "var(--cyan)" }}>status</span>:{" "}
-                  <span style={{ color: "var(--green)" }}>actively building 🚀</span>
+                  <span style={{ color: "var(--green)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    actively building
+                    <span style={{ display: "inline-block", width: "7px", height: "7px", borderRadius: "50%", background: "var(--green)", boxShadow: "0 0 8px var(--green)", animation: "pulse-dot 1.5s infinite" }} />
+                  </span>
                 </div>
               </div>
             </div>
@@ -100,25 +103,19 @@ export default function AboutSection() {
           {/* Right: Photo placeholder + Education card */}
           <Reveal delay={200} direction="right">
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              {/* Photo placeholder */}
+              {/* Photo */}
               <div
                 style={{
                   width: "100%",
-                  aspectRatio: "3/4",
-                  maxHeight: "340px",
+                  height: "380px",
                   background: "linear-gradient(135deg, rgba(0,245,255,0.06) 0%, rgba(180,77,255,0.06) 100%)",
                   border: "1px solid rgba(0,245,255,0.2)",
                   borderRadius: "20px",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "12px",
                   position: "relative",
                   overflow: "hidden",
                 }}
               >
-                {/* Decorative rings */}
+                {/* Decorative rings (behind image) */}
                 {[80, 120, 160].map((size, i) => (
                   <div
                     key={i}
@@ -126,32 +123,32 @@ export default function AboutSection() {
                       position: "absolute",
                       width: `${size}px`,
                       height: `${size}px`,
-                      border: "1px solid rgba(0,245,255,0.1)",
+                      border: "1px solid rgba(0,245,255,0.15)",
                       borderRadius: "50%",
                       top: "50%",
                       left: "50%",
                       transform: "translate(-50%, -50%)",
                       animation: `spin-slow ${8 + i * 4}s linear infinite ${i % 2 === 0 ? "" : "reverse"}`,
-                      zIndex: 2,
+                      zIndex: 0,
+                      pointerEvents: "none",
                     }}
                   />
                 ))}
-                
+
                 {/* Real Photo */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
+                <img
                   src="/profile.jpg"
-                  alt="Mrugaja Joshi" 
+                  alt="Mrugaja Joshi"
                   style={{
+                    position: "absolute",
+                    inset: 0,
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    position: "relative",
+                    objectPosition: "50% 30%",
                     zIndex: 1,
-                  }}
-                  onError={(e) => {
-                    // Fallback if image isn't saved yet
-                    (e.target as HTMLElement).style.display = "none";
+                    borderRadius: "20px",
                   }}
                 />
               </div>
@@ -182,7 +179,8 @@ export default function AboutSection() {
                     marginBottom: "12px",
                   }}
                 >
-                  🎓 Education
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }}><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                  Education
                 </div>
                 <div
                   style={{

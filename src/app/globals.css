@@ -65,38 +65,7 @@ body {
 }
 
 /* ========= CUSTOM CURSOR ========= */
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--cyan);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s, opacity 0.2s;
-  box-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan-glow);
-}
-
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--cyan);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 99998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.12s ease, width 0.2s, height 0.2s, border-color 0.2s, opacity 0.2s;
-  opacity: 0.6;
-}
-
-.cursor-ring.hovering {
-  width: 56px;
-  height: 56px;
-  border-color: var(--purple);
-  opacity: 1;
-}
+/* Cursor is now fully managed via inline styles in CustomCursor.tsx */
 
 /* ========= SCROLLBAR ========= */
 ::-webkit-scrollbar {

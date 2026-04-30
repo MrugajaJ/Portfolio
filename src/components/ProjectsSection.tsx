@@ -1,6 +1,18 @@
 "use client";
 import Reveal from "./Reveal";
 
+const BrainIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.42 0-8 3.58-8 8 0 1.39.36 2.69.97 3.83L4 16.79V21h4.21l1.96-1.97C11.31 19.64 12.61 20 14 20c4.42 0 8-3.58 8-8v-1c0-4.42-3.58-8-9-8zm5 9c0 2.76-2.24 5-5 5-.64 0-1.26-.12-1.83-.33l-.75.76H9v-1.97l.79-.79C9.55 14.1 9.5 13.55 9.5 13c0-2.76 1.12-5 2.5-5 .87 0 1.5.67 1.5 1.5S13.37 11 12.5 11c-.28 0-.5.22-.5.5s.22.5.5.5c1.38 0 2.5-1.12 2.5-2.5 0-.46-.13-.9-.33-1.28C16.7 8.94 18 10.84 18 12z"/></svg>
+);
+const PlantIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20c9 0 12-8 12-8-1 4-6 6-8 6-2.68 0-4.5-1.5-4.5-1.5C9 10.5 17 8 17 8z"/></svg>
+);
+
+const PROJECT_ICONS: Record<string, React.ReactNode> = {
+  brain: <BrainIcon />,
+  plant: <PlantIcon />,
+};
+
 const PROJECTS = [
   {
     title: "MyMindSpace",
@@ -10,7 +22,7 @@ const PROJECTS = [
     color: "var(--cyan)",
     accent: "rgba(0,245,255,0.1)",
     border: "rgba(0,245,255,0.3)",
-    icon: "🧠",
+    iconKey: "brain",
     description:
       "A multimodal meditation engine that dynamically generates structured scripts based on real-time user inputs, integrated with low-latency STT/TTS pipeline.",
     bullets: [
@@ -29,7 +41,7 @@ const PROJECTS = [
     color: "var(--purple)",
     accent: "rgba(180,77,255,0.1)",
     border: "rgba(180,77,255,0.3)",
-    icon: "🌾",
+    iconKey: "plant",
     description:
       "A hybrid ML pipeline using XGBoost and satellite data to deliver actionable weather insights and predictions for farmers.",
     bullets: [
@@ -119,7 +131,7 @@ export default function ProjectsSection() {
                     }}
                   >
                     <div style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
-                      {/* Emoji icon */}
+                      {/* SVG icon */}
                       <div
                         style={{
                           width: "52px",
@@ -130,11 +142,11 @@ export default function ProjectsSection() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          fontSize: "1.5rem",
+                          color: proj.color,
                           flexShrink: 0,
                         }}
                       >
-                        {proj.icon}
+                        {PROJECT_ICONS[proj.iconKey]}
                       </div>
                       <div>
                         {proj.featured && (

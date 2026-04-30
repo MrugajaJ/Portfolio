@@ -1,6 +1,18 @@
 "use client";
 import Reveal from "./Reveal";
 
+const LeafIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20c9 0 12-8 12-8-1 4-6 6-8 6-2.68 0-4.5-1.5-4.5-1.5C9 10.5 17 8 17 8z"/></svg>
+);
+const BoltIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+);
+
+const EXP_ICONS: Record<string, React.ReactNode> = {
+  leaf: <LeafIcon />,
+  bolt: <BoltIcon />,
+};
+
 const EXPERIENCE = [
   {
     company: "Terrasun Technologies",
@@ -13,7 +25,7 @@ const EXPERIENCE = [
       "Engineered an agro-traceability RAG system using a Graph Database and LangGraph to orchestrate complex document parsing and web-retrieval for high-accuracy reasoning.",
     ],
     tags: ["Spring Boot", "PostgreSQL", "LangGraph", "Graph DB", "RAG", "Multi-tenant"],
-    icon: "🌱",
+    iconKey: "leaf",
   },
   {
     company: "PICT ECE",
@@ -26,7 +38,7 @@ const EXPERIENCE = [
       "Implemented graph-symmetry reduction to prune equivalent search states, cutting schedule generation to 0.8 s — skills directly applicable to automated circuit discovery in LLMs.",
     ],
     tags: ["Google OR-Tools", "Constraint Optimization", "Graph Theory", "Python", "LLMs"],
-    icon: "⚡",
+    iconKey: "bolt",
   },
 ];
 
@@ -94,13 +106,13 @@ export default function ExperienceSection() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: "1.3rem",
+                      color: exp.color,
                       flexShrink: 0,
                       boxShadow: `0 0 20px ${exp.color}20`,
                       backdropFilter: "blur(8px)",
                     }}
                   >
-                    {exp.icon}
+                    {EXP_ICONS[exp.iconKey]}
                   </div>
 
                   {/* Content */}

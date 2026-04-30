@@ -1,6 +1,22 @@
 "use client";
 import Reveal from "./Reveal";
 
+const ShieldIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.88-2.62 7.44-6 8.93-3.38-1.49-6-5.05-6-8.93V7.67L12 5z"/></svg>
+);
+const LockIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+);
+const HandIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7c0-1.38-1.12-2.5-2.5-2.5-.23 0-.46.03-.67.08C17.46 3.67 16.59 3 15.5 3c-.23 0-.45.04-.67.09A2.494 2.494 0 0 0 12.5 1.5c-.98 0-1.81.56-2.23 1.38L10 2.5C10 1.12 8.88 0 7.5 0S5 1.12 5 2.5v7.1c-.39-.28-.85-.45-1.34-.46A2.48 2.48 0 0 0 1.2 11.5l4.55 7.86c.34.59.97.97 1.64 1.06L13 21h.06c2.25 0 4.31-.95 5.81-2.61C20.21 16.87 21 14.67 21 12.33V7zm-2 5.33c0 1.77-.6 3.47-1.74 4.74-1.07 1.23-2.55 1.93-4.2 1.93l-5.54-.51-4.5-7.82c.05-.01.1-.01.15-.01.28.1.52.3.65.58l1.18 2.4V2.5c0-.28.22-.5.5-.5s.5.22.5.5v8h2V4.5c0-.28.22-.5.5-.5s.5.22.5.5V10h2V5.5c0-.28.22-.5.5-.5s.5.22.5.5V10h2V7c0-.28.22-.5.5-.5s.5.22.5.5v5.33z"/></svg>
+);
+
+const RESEARCH_ICONS: Record<string, React.ReactNode> = {
+  shield: <ShieldIcon />,
+  lock: <LockIcon />,
+  hand: <HandIcon />,
+};
+
 const RESEARCH = [
   {
     lab: "PICT Research Lab",
@@ -9,7 +25,7 @@ const RESEARCH = [
     color: "var(--pink)",
     accent: "rgba(255,45,120,0.15)",
     border: "rgba(255,45,120,0.3)",
-    icon: "🛡️",
+    iconKey: "shield",
     bullets: [
       "Developed a hybrid deep-learning pipeline (Autoencoder + XGBoost + HDBSCAN) to detect zero-shot cyber-attacks absent from training data; achieved F1 = 97.31%.",
       "Safety & Interpretability: Integrated SHAP with a natural-language generator to translate model decisions into human-readable justifications.",
@@ -24,7 +40,7 @@ const RESEARCH = [
     color: "var(--cyan)",
     accent: "rgba(0,245,255,0.15)",
     border: "rgba(0,245,255,0.3)",
-    icon: "🔐",
+    iconKey: "lock",
     bullets: [
       "Conducting comparative analysis of GRU and TCN for sequence-based anomaly detection in a Federated Learning framework.",
       "Evaluating non-IID data distribution effects on convergence and safety of decentralized intrusion detection.",
@@ -39,7 +55,7 @@ const RESEARCH = [
     color: "var(--purple)",
     accent: "rgba(180,77,255,0.15)",
     border: "rgba(180,77,255,0.3)",
-    icon: "🤟",
+    iconKey: "hand",
     bullets: [
       "Built a real-time ISL interpreter using Computer Vision, NLP, and MediaPipe skeletal tracking for low-latency hand-pose classification.",
       "Targeting assistive tech designed to support 2M+ ISL users across India.",
@@ -127,11 +143,11 @@ export default function ResearchSection() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: "1.6rem",
+                      color: r.color,
                       flexShrink: 0,
                     }}
                   >
-                    {r.icon}
+                    {RESEARCH_ICONS[r.iconKey]}
                   </div>
 
                   <div style={{ flex: 1 }}>
