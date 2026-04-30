@@ -37,7 +37,7 @@ interface RevealProps {
   direction?: "up" | "left" | "right" | "none";
   className?: string;
   style?: React.CSSProperties;
-  as?: keyof JSX.IntrinsicElements;
+  as?: string;
 }
 
 export default function Reveal({
@@ -57,10 +57,11 @@ export default function Reveal({
     none: "none",
   };
 
+  const Component = Tag as React.ElementType;
+
   return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag
-      ref={ref as any}
+    <Component
+      ref={ref}
       className={className}
       style={{
         opacity: inView ? 1 : 0,
@@ -70,6 +71,6 @@ export default function Reveal({
       }}
     >
       {children}
-    </Tag>
+    </Component>
   );
 }

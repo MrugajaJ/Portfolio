@@ -20,7 +20,7 @@ export default function Typewriter({
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     if (lines.length === 0) return;
@@ -43,7 +43,9 @@ export default function Typewriter({
       setLineIndex((i) => (i + 1) % lines.length);
     }
 
-    return () => clearTimeout(timeoutRef.current);
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, [charIndex, deleting, lineIndex, lines, pauseBetween, speed]);
 
   return (
