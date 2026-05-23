@@ -88,7 +88,7 @@ export default function CustomCursor() {
         }}
       />
 
-      {/* Ring — medium lag */}
+      {/* Ring — medium lag, renders a rotating cybernetic snowflake/flower SVG! */}
       <div
         ref={ringRef}
         style={{
@@ -96,14 +96,53 @@ export default function CustomCursor() {
           pointerEvents: "none",
           zIndex: 99998,
           transform: "translate(-50%, -50%)",
-          width: hovering ? "56px" : "36px",
-          height: hovering ? "56px" : "36px",
-          borderRadius: "50%",
-          border: `1.5px solid ${hovering ? "var(--purple)" : "var(--cyan)"}`,
-          opacity: hovering ? 1 : 0.6,
-          transition: "width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease",
+          width: hovering ? "64px" : "44px",
+          height: hovering ? "64px" : "44px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          transition: "width 0.2s ease, height 0.2s ease, opacity 0.2s ease",
+          opacity: hovering ? 1 : 0.7,
         }}
-      />
+      >
+        <svg
+          viewBox="0 0 100 100"
+          style={{
+            width: "100%",
+            height: "100%",
+            animation: `spin-slow ${hovering ? "4s" : "8s"} linear infinite`,
+            filter: `drop-shadow(0 0 4px ${hovering ? "var(--purple)" : "var(--cyan)"})`,
+            transition: "filter 0.2s ease",
+          }}
+        >
+          {/* Detailed abstract high-tech geometric flower / snowflake */}
+          {/* Center node */}
+          <circle cx="50" cy="50" r="4" fill={hovering ? "var(--purple)" : "var(--cyan)"} />
+          
+          {/* Inner ring */}
+          <circle cx="50" cy="50" r="12" fill="none" stroke={hovering ? "var(--purple)" : "var(--cyan)"} strokeWidth="1" strokeDasharray="3, 3" />
+          
+          {/* 6 radial fractal petals/arms */}
+          {[0, 60, 120, 180, 240, 300].map((angle, i) => (
+            <g key={i} transform={`rotate(${angle} 50 50)`}>
+              {/* Petal backbone */}
+              <line x1="50" y1="50" x2="50" y2="15" stroke={hovering ? "var(--purple)" : "var(--cyan)"} strokeWidth="1.5" />
+              
+              {/* Branching connections (fractal snowflake tips) */}
+              <line x1="50" y1="35" x2="40" y2="25" stroke={hovering ? "var(--purple)" : "var(--cyan)"} strokeWidth="1" />
+              <line x1="50" y1="35" x2="60" y2="25" stroke={hovering ? "var(--purple)" : "var(--cyan)"} strokeWidth="1" />
+              
+              <line x1="50" y1="23" x2="44" y2="17" stroke={hovering ? "var(--purple)" : "var(--cyan)"} strokeWidth="1" />
+              <line x1="50" y1="23" x2="56" y2="17" stroke={hovering ? "var(--purple)" : "var(--cyan)"} strokeWidth="1" />
+              
+              {/* Node points */}
+              <circle cx="50" cy="15" r="2.5" fill={hovering ? "var(--pink)" : "var(--purple)"} />
+              <circle cx="40" cy="25" r="1.5" fill={hovering ? "var(--cyan)" : "var(--purple)"} />
+              <circle cx="60" cy="25" r="1.5" fill={hovering ? "var(--cyan)" : "var(--purple)"} />
+            </g>
+          ))}
+        </svg>
+      </div>
 
       {/* Dot — instant, on top */}
       <div

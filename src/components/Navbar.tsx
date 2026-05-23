@@ -76,18 +76,18 @@ export default function Navbar() {
             gap: "8px",
           }}
         >
-          <span style={{
-            width: "32px",
-            height: "32px",
-            background: "linear-gradient(135deg, var(--cyan), var(--purple))",
-            borderRadius: "8px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "0.85rem",
-            color: "#000",
-            fontWeight: 900,
-          }}>MJ</span>
+          <img
+            src="/flower.png"
+            alt="Flower Logo"
+            style={{
+              width: "32px",
+              height: "32px",
+              objectFit: "cover",
+              borderRadius: "8px",
+              border: "1px solid rgba(0, 245, 255, 0.3)",
+              boxShadow: "0 0 8px rgba(0, 245, 255, 0.15)",
+            }}
+          />
           <span className="gradient-text">mrugaja.dev</span>
         </a>
 
@@ -133,7 +133,7 @@ export default function Navbar() {
           ))}
 
           <a
-            href="/resume.pdf"
+            href="/Resume_MrugajaNitinJoshi_AI.pdf"
             target="_blank"
             rel="noreferrer"
             className="btn-primary"
