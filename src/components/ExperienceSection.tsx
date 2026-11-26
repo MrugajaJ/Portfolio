@@ -7,37 +7,55 @@ const LeafIcon = () => (
 const BoltIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
 );
+const CpuIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v2h6V3h2v2h2a2 2 0 0 1 2 2v2h2v2h-2v4h2v2h-2v2a2 2 0 0 1-2 2h-2v2h-2v-2H9v2H7v-2H5a2 2 0 0 1-2-2v-2H1v-2h2v-4H1V9h2V7a2 2 0 0 1 2-2h2V3h2zm8 4H7v10h10V7zM9 9h6v6H9V9z"/></svg>
+);
 
 const EXP_ICONS: Record<string, React.ReactNode> = {
+  cpu: <CpuIcon />,
   leaf: <LeafIcon />,
   bolt: <BoltIcon />,
 };
 
 const EXPERIENCE = [
   {
-    company: "Terrasun Technologies",
-    role: "Founding Software Development Intern",
-    period: "February 2026",
+    company: "ATX Labs",
+    role: "AI Infrastructure Intern",
+    period: "July 2026 – Present",
     type: "Internship",
     color: "var(--cyan)",
     bullets: [
-      "Served as founding SDE intern from day 0, architecting a Spring Boot/PostgreSQL pipeline that processed 10⁶ daily events with a multi-tenant schema.",
-      "Engineered an agro-traceability RAG system using a Graph Database and LangGraph to orchestrate complex document parsing and web-retrieval for high-accuracy reasoning.",
+      "Architected a multi-agent, low-latency multilingual speech-to-speech loan assistant handling real-time barge-ins, natural pauses, and deterministic financial calculations, grounded in a FalkorDB knowledge graph to eliminate hallucinations.",
+      "Co-developed and optimized high-fidelity 3B-parameter Indic Text-to-Speech models (Vyom-TTS Hindi & Marathi 3B) published on Hugging Face for real-time conversational voice agents.",
+      "Engineered an automated AI evaluation and document ingestion pipeline for messy government records, extracting structured database entries from scans with nested tables, embedded photos, and ink stamps at high OCR fidelity.",
+      "Managed GPU compute allocation and high-throughput vLLM inference pipelines, optimizing resource utilization and sub-second latency across large-scale deep learning workloads.",
     ],
-    tags: ["Spring Boot", "PostgreSQL", "LangGraph", "Graph DB", "RAG", "Multi-tenant"],
+    tags: ["Vyom-TTS", "Hugging Face", "vLLM", "Multi-Agent Systems", "FalkorDB", "GraphRAG", "Speech-to-Speech", "Document OCR"],
+    iconKey: "cpu",
+  },
+  {
+    company: "Terrasun Technologies",
+    role: "Founding Software Engineering Intern",
+    period: "February 2026 – June 2026",
+    type: "Internship",
+    color: "var(--purple)",
+    bullets: [
+      "Engineered an automated data traceability pipeline using Java and PostgreSQL, accelerating semantic document querying by 42%.",
+      "Integrated database-backed RAG architecture for multi-tenant enterprise applications, improving contextual retrieval and processing of enterprise documents.",
+    ],
+    tags: ["Java", "Spring Boot", "PostgreSQL", "RAG", "Multi-tenant", "Semantic Querying"],
     iconKey: "leaf",
   },
   {
     company: "PICT ECE",
     role: "Software Development Intern",
-    period: "March 2025",
-    type: "Certificate | Proof of Work",
-    color: "var(--purple)",
+    period: "March 2025 – May 2025",
+    type: "Internship",
+    color: "var(--green)",
     bullets: [
-      "Engineered a constraint-optimization engine (4,960+ variables, 800+ constraints) with Google OR-Tools.",
-      "Implemented graph-symmetry reduction to prune equivalent search states, cutting schedule generation to 0.8 s — skills directly applicable to automated circuit discovery in LLMs.",
+      "Built a Google OR-Tools optimization engine in Python with 4,960+ variables, 800+ constraints, and graph-symmetry reduction, accelerating timetable generation to 0.8 seconds (12× faster).",
     ],
-    tags: ["Google OR-Tools", "Constraint Optimization", "Graph Theory", "Python", "LLMs"],
+    tags: ["Google OR-Tools", "Constraint Optimization", "Graph Theory", "Python", "Heuristics"],
     iconKey: "bolt",
   },
 ];

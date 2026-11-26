@@ -6,7 +6,7 @@ const STATS = [
   { value: "600+", label: "LeetCode Problems" },
   { value: "9.73", label: "CGPA / 10" },
   { value: "97.31%", label: "F1 Score (Research)" },
-  { value: "2M+", label: "ISL Users Impacted" },
+  { value: "140k+", label: "Profiles Analyzed" },
 ];
 
 const SOCIAL_LINKS = [
@@ -164,12 +164,14 @@ export default function HeroSection() {
           >
             <Typewriter
               lines={[
-                "AI/ML Researcher & Engineer",
-                "Software Development Intern @Terrasun",
-                "Deep Learning Pipeline Builder",
-                "600+ LeetCode Grinder — No Mercy",
-                "Hackathon Builder & Problem Solver",
-                "ECE @ PICT Pune (CGPA: 9.73)",
+                "AI Infrastructure & Systems Engineer",
+                "Co-Creator of Vyom-TTS (Hindi & Marathi 3B)",
+                "AI Infrastructure Intern @ ATX Labs",
+                "Founding SWE Intern @ Terrasun",
+                "Deep Learning Researcher @ PICT Lab",
+                "Kubernetes & Control Plane Builder (LocalMesh)",
+                "600+ LeetCode Grinder: Java & Systems",
+                "BE in ECE @ PICT Pune (GPA: 9.73/10)",
               ]}
               speed={50}
               pauseBetween={2000}
@@ -191,9 +193,10 @@ export default function HeroSection() {
               paddingLeft: "20px",
             }}
           >
-            Engineering intelligent systems at the intersection of AI, distributed
-            infrastructure, and real-world impact. From cyber-attack detection to
-            agro-traceability to mental wellness — I build things that matter.
+            Engineering intelligent systems at the intersection of AI infrastructure,
+            distributed systems, and deep learning. From multi-agent speech assistants
+            and Kubernetes control planes to zero-shot intrusion detection, I build systems
+            that scale reliably.
           </p>
         </Reveal>
 

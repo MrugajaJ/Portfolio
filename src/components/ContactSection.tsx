@@ -57,7 +57,7 @@ export default function ContactSection() {
             }}
           >
             I&apos;m actively looking for opportunities in AI/ML, backend engineering, and research.
-            Whether you have a role, a project idea, or just want to geek out about systems —
+            Whether you have a role, a project idea, or just want to discuss systems,
             my inbox is open.
           </p>
         </Reveal>

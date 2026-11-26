@@ -2,25 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mrugaja Joshi | AI/ML Engineer & SDE",
+  title: "Mrugaja Joshi | AI Systems & Infrastructure Notebook",
   description:
-    "Portfolio of Mrugaja Joshi — AI/ML researcher, software engineer, and hackathon builder from Pune. Specializing in deep learning, distributed systems, and full-stack engineering.",
+    "Interactive research notebook and portfolio of Mrugaja Joshi. Systems architecture, Indic speech models, Kubernetes control planes, and anomaly detection.",
   keywords: [
     "Mrugaja Joshi",
-    "AI ML Engineer",
-    "Software Developer",
+    "AI Systems",
+    "Research Notebook",
     "PICT",
     "Machine Learning",
-    "Deep Learning",
-    "Portfolio",
+    "Kubernetes",
+    "Speech-to-Speech",
+    "vLLM",
+    "LocalMesh",
+    "Vyom-TTS",
   ],
   authors: [{ name: "Mrugaja Joshi" }],
-  openGraph: {
-    title: "Mrugaja Joshi | AI/ML Engineer & SDE",
-    description:
-      "AI/ML researcher and SDE building intelligent systems — from cyber-attack detection to wellness AI to agro-traceability.",
-    type: "website",
-  },
 };
 
 export default function RootLayout({
@@ -30,7 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="paper-overlay" />
+        {children}
+      </body>
     </html>
   );
 }

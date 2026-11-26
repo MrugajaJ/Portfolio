@@ -21,16 +21,17 @@ const RESEARCH = [
   {
     lab: "PICT Research Lab",
     title: "Zero-Shot Network Intrusion Detection",
-    period: "Dec 2025 – Mar 2026",
+    period: "March 2026 – May 2026",
     color: "var(--pink)",
     accent: "rgba(255,45,120,0.15)",
     border: "rgba(255,45,120,0.3)",
     iconKey: "shield",
     bullets: [
-      "Developed a hybrid deep-learning pipeline (Autoencoder + XGBoost + HDBSCAN) to detect zero-shot cyber-attacks absent from training data; achieved F1 = 97.31%.",
-      "Safety & Interpretability: Integrated SHAP with a natural-language generator to translate model decisions into human-readable justifications.",
+      "Processed and analyzed 140,000+ data profiles through a PyTorch-based anomaly detection pipeline to identify zero-shot cyber-attacks.",
+      "Engineered an evaluation pipeline using UMAP dimensionality reduction and HDBSCAN clustering, achieving an F1-score of 97.31% and contributing to a conference paper acceptance.",
+      "Integrated SHAP explainability layer to translate high-dimensional latent anomaly embeddings into human-interpretable analyst justifications.",
     ],
-    tags: ["Autoencoder", "XGBoost", "UMAP", "SHAP", "Interpretability", "AI Safety"],
+    tags: ["PyTorch", "HDBSCAN", "UMAP", "Autoencoder", "SHAP", "Zero-Shot", "AI Safety"],
     metric: { label: "F1 Score", value: "97.31%" },
   },
   {

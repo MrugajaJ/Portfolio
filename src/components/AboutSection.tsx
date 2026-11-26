@@ -50,21 +50,22 @@ export default function AboutSection() {
               </div>
 
               <p style={{ color: "var(--text-secondary)", lineHeight: 1.9, marginBottom: "20px", fontSize: "1rem" }}>
-                I&apos;m <span style={{ color: "var(--cyan)", fontWeight: 600 }}>Mrugaja Joshi</span>, a
-                3rd-year Electronics & Computer Engineering student at{" "}
-                <span style={{ color: "var(--purple)", fontWeight: 600 }}>PICT Pune</span> with a CGPA of 9.73.
-                I live at the intersection of intelligent systems and distributed infrastructure.
+                I&apos;m <span style={{ color: "var(--cyan)", fontWeight: 600 }}>Mrugaja Joshi</span>, an
+                Electronics & Computer Engineering student at{" "}
+                <span style={{ color: "var(--purple)", fontWeight: 600 }}>PICT Pune</span> with a GPA of 9.73/10.
+                I engineer intelligent systems at the intersection of AI infrastructure, distributed computing, and deep learning.
               </p>
 
               <p style={{ color: "var(--text-secondary)", lineHeight: 1.9, marginBottom: "20px", fontSize: "1rem" }}>
-                My journey started with grinding LeetCode in Java (600+ problems), but quickly evolved
-                into building real systems — from constraint-optimization engines to RAG pipelines to
-                zero-shot cyber-attack detectors.
+                Currently building high-throughput vLLM inference and multi-agent speech systems as an
+                AI Infrastructure Intern at <span style={{ color: "var(--cyan)", fontWeight: 600 }}>ATX Labs</span>.
+                Previously, I architected data pipelines at <span style={{ color: "var(--purple)", fontWeight: 600 }}>Terrasun Technologies</span>,
+                built custom Kubernetes control planes (<span style={{ color: "var(--cyan)", fontWeight: 600 }}>LocalMesh</span>), and solved 600+ LeetCode problems in Java.
               </p>
 
               <p style={{ color: "var(--text-secondary)", lineHeight: 1.9, fontSize: "1rem" }}>
-                When I&apos;m not writing code, I&apos;m competing in hackathons, contributing to research
-                labs, or thinking about the next impossible system to build.
+                My research at PICT Lab focuses on zero-shot cyber-attack anomaly detection across 140k+ profiles
+                (achieving 97.31% F1 and conference paper acceptance) and privacy-preserving federated intrusion detection.
               </p>
 
               {/* Terminal decoration */}
@@ -200,7 +201,7 @@ export default function AboutSection() {
                     marginBottom: "12px",
                   }}
                 >
-                  BE — Electronics & Computer Engineering
+                  BE in Electronics & Computer Engineering
                 </div>
                 <div
                   style={{
@@ -233,7 +234,7 @@ export default function AboutSection() {
                     gap: "6px",
                   }}
                 >
-                  {["Machine Learning", "DSA", "OS", "DBMS", "Blockchain", "Computer Org"].map((c) => (
+                  {["DSA", "OOP", "Operating Systems", "DBMS", "Distributed Systems", "Computer Networks"].map((c) => (
                     <span key={c} className="tag" style={{ fontSize: "0.62rem", padding: "3px 9px" }}>
                       {c}
                     </span>

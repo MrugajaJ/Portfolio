@@ -198,6 +198,15 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href="/Resume_MrugajaNitinJoshi_AI.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary"
+            style={{ marginTop: "12px", textAlign: "center", justifyContent: "center", fontSize: "0.85rem", display: "flex" }}
+          >
+            Resume ↗
+          </a>
         </div>
       )}
 
